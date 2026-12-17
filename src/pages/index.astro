@@ -19,9 +19,8 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB',{day:'numeric',month:'shor
       <p class="hero-actions">
         <a class="btn primary" href="/contact/">Start a conversation</a>
         <a class="btn" href="/services/">See services</a>
-        {site.cvUrl && <a class="btn" href={site.cvUrl}>Download CV</a>}
+        {site.cvUrl && <a class="cv-link" href={site.cvUrl}>Download CV ↓</a>}
       </p>
-      <p class="hero-platforms">Facebook · Instagram · YouTube — official channels only</p>
     </div>
     <OrbitHero />
   </div>

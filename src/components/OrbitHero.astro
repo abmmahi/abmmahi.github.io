@@ -61,6 +61,25 @@ const { calm = false } = Astro.props;
     if (seen) document.querySelector('.orbit-wrap')?.classList.add('calm');
     else sessionStorage.setItem('orbit-seen', '1');
   } catch {}
+  // One quiet magical moment: as you scroll, the portrait drifts up a
+  // little and softens into blur while the name settles — still, not busy.
+  const wrap = document.querySelector('.orbit-wrap');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (wrap && !reducedMotion) {
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(() => {
+        const y = Math.min(window.scrollY, 600);
+        wrap.style.setProperty('--drift', `${y * -0.045}px`);
+        wrap.style.setProperty('--soften', `${(y / 600) * 5}px`);
+        wrap.style.setProperty('--fade', `${1 - (y / 600) * 0.25}`);
+        ticking = false;
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
   // Reduced motion / returning visit: park the travelling node at its
   // shield settle point instead of freezing it mid-orbit at the edge.
   if (seen || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
