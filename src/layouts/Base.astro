@@ -65,15 +65,16 @@ const personLd = {
     <slot />
   </main>
   <footer class="site">
-    <div class="wrap">
-      <strong style="color:var(--text)">ABM MAHI</strong> · {site.location} · {site.availability}
-      <nav aria-label="Footer">
-        <a href="/about/">About</a><a href="/services/">Services</a><a href="/projects/">Projects</a>
-        <a href="/blog/">Blog</a><a href="/music/">Music &amp; Recitation</a><a href="/recognition/">Recognition</a>
-        <a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
+    <div class="wrap foot">
+      <div>
+        <p class="foot-brand">ABM MAHI</p>
+        <p class="foot-meta">{site.location} · {site.availability}</p>
+      </div>
+      <nav class="foot-links" aria-label="Elsewhere">
+        <a href={`mailto:${site.email}`}>Email</a>
+        {site.socials.map(s => <a href={s.url} rel="noopener" target="_blank">{s.label}</a>)}
       </nav>
-      <p>Security work is done through official channels only. No client names or screenshots are shared — privacy comes first.</p>
-      <p>© {new Date().getFullYear()} ABM MAHI. All rights reserved.</p>
+      <p class="foot-legal">© {new Date().getFullYear()} ABM MAHI · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
     </div>
   </footer>
   <script>

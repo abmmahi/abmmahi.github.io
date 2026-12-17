@@ -22,8 +22,8 @@ const faqs = [
 ];
 ---
 <Base title="Services" description="Account security & recovery, social media management, content writing and video/photo services by ABM MAHI. Official channels only.">
-  <PageHead eyebrow="Services" title="What I can do for you"
-    lead="For creators, public figures, online businesses — everyone. No fixed prices: every project is different, and timelines depend on the work." />
+  <PageHead eyebrow="Services" title="Security. Management. Writing."
+    lead="For creators, public figures and online businesses. Every project is scoped individually — pricing and timelines depend on the work." />
   <section><div class="grid g2">
     {services.map(([tag,t,d]) => <article class="card reveal"><span class="tag">{tag}</span><h3>{t}</h3><p>{d}</p></article>)}
   </div></section>
@@ -33,5 +33,6 @@ const faqs = [
   <section class="reveal"><h2>Questions</h2>
     {faqs.map(([q,a]) => <details class="card" style="margin-bottom:.8rem"><summary><strong>{q}</strong></summary><p>{a}</p></details>)}
   </section>
+  <p class="meta">All security and recovery work is done through official platform channels only. Client names and screenshots are never shared.</p>
   <p><a class="btn primary" href="/contact/">Tell me what you need</a></p>
 </Base>

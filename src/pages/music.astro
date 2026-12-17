@@ -6,8 +6,8 @@ import { getCollection } from 'astro:content';
 const items = (await getCollection('music')).sort((a,b)=>a.data.order-b.data.order);
 ---
 <Base title="Music & Recitation" description="Music and poetry recitation by ABM MAHI — a hobby, just for the love of it.">
-  <PageHead eyebrow="Hobby, not profession" title="Music & Recitation"
-    lead="This page is just for the love of it — songs I have written and poetry I recite. My profession lives on the Services page; my heart lives a little here too." />
+  <PageHead eyebrow="Hobby" title="Music & Recitation"
+    lead="Songs I have written and poetry I recite — a hobby, kept separate from my professional work." />
   <section><div class="grid g2">
     {items.map(m => (
       <article class="card reveal">

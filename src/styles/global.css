@@ -73,9 +73,14 @@ dialog.lightbox img{max-width:100%;border-radius:12px}
 form.contact{display:grid;gap:1rem;max-width:36rem}
 label{font-weight:600}
 input,select,textarea{width:100%;margin-top:.35rem;padding:.7rem .9rem;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font:inherit}
-footer.site{border-top:1px solid var(--line);padding:2.2rem 0;color:var(--muted)}
-footer.site nav{display:flex;gap:1rem;flex-wrap:wrap;margin:.8rem 0}
-footer.site a{color:var(--muted);padding:.35rem 0}
+footer.site{border-top:1px solid var(--line);padding:2.4rem 0 2rem;color:var(--muted)}
+.foot{display:flex;flex-wrap:wrap;gap:1.2rem 3rem;align-items:flex-start;justify-content:space-between}
+.foot-brand{margin:0;font-weight:800;letter-spacing:.14em;color:var(--text)}
+.foot-meta{margin:.3rem 0 0;font-size:.95rem}
+.foot-links{display:flex;gap:1.4rem;flex-wrap:wrap}
+footer.site a{color:var(--muted);text-decoration:none;padding:.35rem 0}
+footer.site a:hover{color:var(--text);text-decoration:underline;text-underline-offset:4px}
+.foot-legal{margin:0;font-size:.88rem;width:100%}
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
 .no-js .reveal,.reduced .reveal{opacity:1;transform:none;transition:none}
@@ -154,7 +159,6 @@ footer.site a{color:var(--muted);padding:.35rem 0}
   .card>a{padding:.6rem 0}
   .card p a{display:inline-block;padding:.45rem 0}
   .chips li{padding:.5rem .85rem}
-  footer.site nav{gap:.4rem 1rem}
   footer.site a{padding:.6rem 0}
   nav.main a{padding:.6rem 0}
   details.card summary{padding:.35rem 0;cursor:pointer}
@@ -173,7 +177,7 @@ footer.site a{color:var(--muted);padding:.35rem 0}
   h2{font-size:clamp(1.45rem,6vw,1.8rem)}
   .cta .btn{width:100%}
   footer.site{padding:2rem 0 2.4rem}
-  footer.site nav{gap:.15rem 1.1rem;margin:1rem 0}
+  .foot{flex-direction:column;gap:.9rem}
   footer.site a{display:inline-flex;align-items:center;min-height:44px;padding:.35rem 0}
   .chips li{max-width:100%}
   details.card summary{overflow-wrap:break-word}

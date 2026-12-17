@@ -5,8 +5,8 @@ import { getCollection } from 'astro:content';
 const items = (await getCollection('achievements')).sort((a,b)=>a.data.order-b.data.order);
 ---
 <Base title="Achievements" description="Achievements and certificates of ABM MAHI, each with its full story.">
-  <PageHead eyebrow="Achievements" title="Milestones"
-    lead="Click any achievement to read its full story — what it is and how it was earned." />
+  <PageHead eyebrow="Achievements" title="Earned, not claimed."
+    lead="Certificates and milestones — open any one to read how it was earned." />
   <section><div class="grid g2">
     {items.map(a => (
       <article class="card reveal">

@@ -7,20 +7,20 @@ const posts = (await getCollection('blog', ({data}) => !data.draft))
 const fmt = (d: Date) => d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 ---
 <Base title="Blog" description="Writings by ABM MAHI — in Bangla and English, on security, writing, and life.">
-  <PageHead eyebrow="Blog" title="Writings"
-    lead="My own corner of the internet — notes on security, social media, and the craft of writing." />
+  <PageHead eyebrow="Blog" title="Writing, in the open."
+    lead="Notes on security, social media and the craft of writing — in Bangla and English." />
   <section>
     {posts.length ? <div class="grid g2">
       {posts.map(p => (
         <article class="card reveal">
           {p.data.cover && <img src={p.data.cover} alt="" loading="lazy" style="width:100%;border-radius:12px;aspect-ratio:16/9;object-fit:cover" />}
-          <p><span class="tag">{p.data.category}</span> {p.data.sample && <span class="tag sample">Sample</span>}</p>
+          <p><span class="tag">{p.data.category}</span></p>
           <h3>{p.data.title}</h3>
           <p class="meta">{fmt(p.data.date)}</p>
           <p>{p.data.description}</p>
           <a href={`/blog/${p.id}/`}>Read →</a>
         </article>
       ))}
-    </div> : <p class="lead">No posts yet — the first one is coming.</p>}
+    </div> : <p class="lead">The first post is coming soon.</p>}
   </section>
 </Base>

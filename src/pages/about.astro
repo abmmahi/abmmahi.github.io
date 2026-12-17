@@ -6,22 +6,21 @@ import { getCollection } from 'astro:content';
 const skills = (await getCollection('skills')).sort((a,b)=>a.data.order-b.data.order);
 ---
 <Base title="About" description="About ABM MAHI — security expert, writer and social media manager from Natore, Bangladesh.">
-  <PageHead eyebrow="Who I am" title="About" />
+  <PageHead eyebrow="About" title="Security, writing, and the stories in between." lead="I protect accounts, manage pages, and write content people remember — from Natore, Bangladesh, for clients everywhere." />
   <div class="hero">
     <div class="prose">
-      <p class="lead">Hello, I am <strong style="color:var(--text)">Abul Bashar Mohammad Mahi</strong> — known as{" "}
-      <strong style="color:var(--text)">ABM MAHI</strong> — a social media security and recovery specialist,
-      content writer and visual storyteller from Natore, Bangladesh.</p>
-      <p>For 2+ years I have managed pages for creators and public figures, helped people secure their accounts
-      and recover access through official channels (7+ accounts recovered), and written and edited content
-      in Bangla and English. Alongside client work I build my own small tools and apps — two Chrome
-      extensions are already public.</p>
-      <p>I am studying Computer Science and Technology at Pabna Polytechnic Institute. My working principles
-      are simple: honesty, consistency, purpose — and never sharing a client's name, screenshot or story.</p>
-      <p>OrveXis Media is a dream I carry: a future social media marketing agency. It has never operated,
-      and I present it honestly as a vision, not a business.</p>
-      <p>Music and poetry recitation are my hobby, not my profession — they live on the{" "}
-      <a href="/music/">Music &amp; Recitation</a> page, just for the love of it.</p>
+      <p class="lead">I am <strong style="color:var(--text)">Abul Bashar Mohammad Mahi</strong> — known
+      professionally as <strong style="color:var(--text)">ABM MAHI</strong>.</p>
+      <p>For 2+ years I have managed pages for creators and public figures — 6+ pages managed, 4 running
+      today — secured accounts, and recovered access through official channels for 7+ accounts. I write and
+      edit in Bangla and English, and alongside client work I build my own tools: two Chrome extensions are
+      already public.</p>
+      <p>I study Computer Science and Technology at Pabna Polytechnic Institute. My principles are simple:
+      honesty, consistency, purpose. Client work stays private — always.</p>
+      <p>OrveXis Media is the agency I dream of building one day. It has never operated — I present it as a
+      vision, not a business.</p>
+      <p>Beyond work, I write songs and recite poetry — a hobby I keep on the{" "}
+      <a href="/music/">Music &amp; Recitation</a> page.</p>
     </div>
     <OrbitHero calm />
   </div>

@@ -9,7 +9,7 @@ const { calm = false } = Astro.props;
       ? (site.portrait === '/images/abm-mahi-portrait.webp'
         ? <picture><source srcset={site.portrait} type="image/webp" /><img src="/images/abm-mahi-portrait.jpg" alt="Portrait of ABM MAHI" width="800" height="1000" fetchpriority="high" /></picture>
         : <img src={site.portrait} alt="Portrait of ABM MAHI" width="800" height="1000" fetchpriority="high" />)
-      : <span class="monogram" role="img" aria-label="ABM MAHI monogram — portrait photo can be added from the dashboard">M</span>}
+      : <span class="monogram" role="img" aria-label="ABM MAHI">M</span>}
   </div>
   <svg class="orbit-svg" viewBox="0 0 520 560" aria-hidden="true" focusable="false">
     <defs>

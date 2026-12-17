@@ -7,8 +7,8 @@ const rendered = await Promise.all(items.map(async (e) => ({ e, Content: (await 
 const skills = (await getCollection('skills')).sort((a,b)=>a.data.order-b.data.order);
 ---
 <Base title="Experience" description="Experience and education of ABM MAHI — page management, account security and recovery, content writing.">
-  <PageHead eyebrow="Experience" title="The road so far"
-    lead="2+ years of page management, security and writing work. Client names are never shared." />
+  <PageHead eyebrow="Experience" title="Two years, hands-on."
+    lead="2+ years of page management, account security and content writing." />
   <section><ol class="timeline">
     {rendered.map(({e, Content}) => (
       <li class="reveal">

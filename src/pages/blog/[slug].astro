@@ -16,7 +16,6 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB',{day:'numeric',month:'shor
 ---
 <Base title={p.data.title} description={p.data.description} image={p.data.cover || '/images/og.png'}>
   <PageHead eyebrow={p.data.category} title={p.data.title} lead={fmt(p.data.date)} />
-  {p.data.sample && <p><span class="tag sample">Sample post — replace from the dashboard</span></p>}
   {p.data.cover && <img src={p.data.cover} alt="" style="width:100%;border-radius:18px;border:1px solid var(--line)" />}
   {p.data.embedUrl && <p><Embed url={p.data.embedUrl} title={p.data.title} /></p>}
   <article class="prose"><Content /></article>

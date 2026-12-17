@@ -52,7 +52,6 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB',{day:'numeric',month:'shor
         </article>
       ))}
     </div>
-    <p class="meta">Client work is never shown with names or screenshots — privacy and trust come first.</p>
   </section>
 
   <section class="reveal">
@@ -62,7 +61,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB',{day:'numeric',month:'shor
         {posts.map(p => (
           <article class="card">
             <span class="tag">{p.data.category}</span>
-            {p.data.sample && <span class="tag sample">Sample</span>}
+           
             <h3>{p.data.title}</h3>
             <p class="meta">{fmt(p.data.date)}</p>
             <p>{p.data.description}</p>
@@ -70,7 +69,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB',{day:'numeric',month:'shor
           </article>
         ))}
       </div>
-    ) : <p class="lead">Writings are on the way.</p>}
+    ) : <p class="lead">The first post is coming soon.</p>}
   </section>
 
   <section class="card cta reveal">

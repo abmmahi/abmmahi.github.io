@@ -5,8 +5,8 @@ import { getCollection } from 'astro:content';
 const projects = (await getCollection('projects')).sort((a,b)=>a.data.order-b.data.order);
 ---
 <Base title="Projects" description="Projects by ABM MAHI — public Chrome extensions and personal apps, with honest statuses.">
-  <PageHead eyebrow="Projects" title="Things I have built"
-    lead="Two Chrome extensions are public and in use. My apps are personal projects — statuses are labelled honestly, nothing unreleased is claimed as live." />
+  <PageHead eyebrow="Projects" title="Built, published, in use."
+    lead="Two Chrome extensions, public and in use — and the apps I am building next. Every status is exactly as it stands." />
   <section><div class="grid g3">
     {projects.map(p => (
       <article class="card reveal">
