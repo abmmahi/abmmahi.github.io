@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>ABM MAHI — Admin Dashboard</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <style>
+    body{margin:0;background:#050914;color:#e9eef9;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+    #admin-loading{min-height:100svh;display:grid;place-items:center;padding:1.5rem;text-align:center}
+    #admin-loading p{color:#b3c0d9;max-width:26rem;line-height:1.6}
+    #admin-loading b{color:#2dd4ee;letter-spacing:.14em}
+  </style>
+</head>
+<body>
+  <!-- Sveltia CMS: git-based dashboard. Saving here commits to GitHub;
+       GitHub Actions then rebuilds the site (about 2-3 minutes).
+       Auth setup needs the owner's permission — see README. -->
+  <div id="admin-loading" role="status">
+    <div>
+      <b>ABM MAHI</b>
+      <p>Loading your admin dashboard… If this message stays, check your
+      internet connection and reload. Sign-in is set up during deployment.</p>
+    </div>
+  </div>
+  <noscript><p style="padding:1.5rem">The admin dashboard needs JavaScript enabled.</p></noscript>
+  <script>
+    // Remove the loading message once the CMS app mounts.
+    new MutationObserver((_, obs) => {
+      if ([...document.body.children].some((el) => el.id !== 'admin-loading' && el.tagName !== 'SCRIPT' && el.tagName !== 'NOSCRIPT')) {
+        document.getElementById('admin-loading')?.remove();
+        obs.disconnect();
+      }
+    }).observe(document.body, { childList: true });
+  </script>
+  <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import OrbitHero from '../components/OrbitHero.astro';
+import PageHead from '../components/PageHead.astro';
+import { getCollection } from 'astro:content';
+const skills = (await getCollection('skills')).sort((a,b)=>a.data.order-b.data.order);
+---
+<Base title="About" description="About ABM MAHI — security expert, writer and social media manager from Natore, Bangladesh.">
+  <PageHead eyebrow="Who I am" title="About" />
+  <div class="hero">
+    <div class="prose">
+      <p class="lead">Hello, I am <strong style="color:var(--text)">Abul Bashar Mohammad Mahi</strong> — known as{" "}
+      <strong style="color:var(--text)">ABM MAHI</strong> — a social media security and recovery specialist,
+      content writer and visual storyteller from Natore, Bangladesh.</p>
+      <p>For 2+ years I have managed pages for creators and public figures, helped people secure their accounts
+      and recover access through official channels (7+ accounts recovered), and written and edited content
+      in Bangla and English. Alongside client work I build my own small tools and apps — two Chrome
+      extensions are already public.</p>
+      <p>I am studying Computer Science and Technology at Pabna Polytechnic Institute. My working principles
+      are simple: honesty, consistency, purpose — and never sharing a client's name, screenshot or story.</p>
+      <p>OrveXis Media is a dream I carry: a future social media marketing agency. It has never operated,
+      and I present it honestly as a vision, not a business.</p>
+      <p>Music and poetry recitation are my hobby, not my profession — they live on the{" "}
+      <a href="/music/">Music &amp; Recitation</a> page, just for the love of it.</p>
+    </div>
+    <OrbitHero calm />
+  </div>
+  <section class="reveal">
+    <h2>Skills</h2>
+    <ul class="chips">
+      {skills.map(s => <li><b>{s.data.title}</b>{s.data.note && <> · {s.data.note}</>}</li>)}
+    </ul>
+    <p class="meta">Skills are managed from the admin dashboard.</p>
+  </section>
+</Base>

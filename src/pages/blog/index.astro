@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('blog', ({data}) => !data.draft))
+  .sort((a,b) => b.data.date.valueOf() - a.data.date.valueOf());
+const fmt = (d: Date) => d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+---
+<Base title="Blog" description="Writings by ABM MAHI — in Bangla and English, on security, writing, and life.">
+  <PageHead eyebrow="Blog" title="Writings"
+    lead="My own corner of the internet. New posts are published from my dashboard — no code, just writing." />
+  <section>
+    {posts.length ? <div class="grid g2">
+      {posts.map(p => (
+        <article class="card reveal">
+          {p.data.cover && <img src={p.data.cover} alt="" loading="lazy" style="width:100%;border-radius:12px;aspect-ratio:16/9;object-fit:cover" />}
+          <p><span class="tag">{p.data.category}</span> {p.data.sample && <span class="tag sample">Sample</span>}</p>
+          <h3>{p.data.title}</h3>
+          <p class="meta">{fmt(p.data.date)}</p>
+          <p>{p.data.description}</p>
+          <a href={`/blog/${p.id}/`}>Read →</a>
+        </article>
+      ))}
+    </div> : <p class="lead">No posts yet — the first one is coming.</p>}
+  </section>
+</Base>

@@ -1,0 +1,45 @@
+{
+  "name": "ABM MAHI",
+  "tagline": "Security Expert · Writer · Social Media Management",
+  "description": "ABM MAHI helps creators, public figures and online businesses keep their accounts secure, recover access through official channels, and grow with honest content and page management.",
+  "email": "contact@abmmahi.online",
+  "telegram": "abmmahee",
+  "whatsappUsername": "abmmahi",
+  "whatsappNumber": "",
+  "location": "Natore, Bangladesh",
+  "availability": "Available for new projects",
+  "portrait": "/images/abm-mahi-portrait.webp",
+  "cvUrl": "/CV/ABM-MAHI-CV.pdf",
+  "socials": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/abmmahi"
+    },
+    {
+      "label": "Telegram",
+      "url": "https://t.me/abmmahee"
+    },
+    {
+      "label": "Fiverr",
+      "url": "https://www.fiverr.com/abmmahi"
+    }
+  ],
+  "stats": [
+    {
+      "value": "2+",
+      "label": "Years of experience"
+    },
+    {
+      "value": "7+",
+      "label": "Accounts recovered"
+    },
+    {
+      "value": "6+",
+      "label": "Pages managed"
+    },
+    {
+      "value": "4",
+      "label": "Pages running now"
+    }
+  ]
+}

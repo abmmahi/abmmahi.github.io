@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { getCollection } from 'astro:content';
+const items = (await getCollection('achievements')).sort((a,b)=>a.data.order-b.data.order);
+---
+<Base title="Achievements" description="Achievements and certificates of ABM MAHI, each with its full story.">
+  <PageHead eyebrow="Achievements" title="Milestones"
+    lead="Click any achievement to read its full story — what it is and how it was earned." />
+  <section><div class="grid g2">
+    {items.map(a => (
+      <article class="card reveal">
+        {a.data.certificate
+          ? <button class="cert-btn" type="button" data-cert={a.data.certificate} data-title={a.data.title}
+              aria-label={`View certificate: ${a.data.title}`}>
+              <img class="cert-img" src={a.data.certificate} alt={`Certificate: ${a.data.title}`} loading="lazy" />
+            </button>
+          : <div class="cert-empty">Certificate photo can be added<br/>from the dashboard</div>}
+        <h3>{a.data.title}</h3>
+        <p class="meta">{a.data.issuer}{a.data.date && <> · {a.data.date}</>}</p>
+        <a href={`/achievements/${a.id}/`}>Read the full story →</a>
+      </article>
+    ))}
+  </div></section>
+  <dialog class="lightbox" id="certDialog" aria-label="Certificate viewer">
+    <img id="certImg" alt="" />
+    <p id="certCap" class="meta"></p>
+    <form method="dialog"><button class="btn" type="submit">Close (Esc)</button></form>
+  </dialog>
+  <script>
+    const dlg = document.getElementById('certDialog') as HTMLDialogElement;
+    const img = document.getElementById('certImg') as HTMLImageElement;
+    const cap = document.getElementById('certCap');
+    document.querySelectorAll('[data-cert]').forEach((b) => b.addEventListener('click', () => {
+      img.src = (b as HTMLElement).dataset.cert || '';
+      img.alt = `Certificate: ${(b as HTMLElement).dataset.title || ''}`;
+      if (cap) cap.textContent = (b as HTMLElement).dataset.title || '';
+      dlg.showModal();
+    }));
+    dlg?.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  </script>
+</Base>

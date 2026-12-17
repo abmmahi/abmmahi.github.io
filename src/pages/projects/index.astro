@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { getCollection } from 'astro:content';
+const projects = (await getCollection('projects')).sort((a,b)=>a.data.order-b.data.order);
+---
+<Base title="Projects" description="Projects by ABM MAHI — public Chrome extensions and personal apps, with honest statuses.">
+  <PageHead eyebrow="Projects" title="Things I have built"
+    lead="Two Chrome extensions are public and in use. My apps are personal projects — statuses are labelled honestly, nothing unreleased is claimed as live." />
+  <section><div class="grid g3">
+    {projects.map(p => (
+      <article class="card reveal">
+        {p.data.image && <img src={p.data.image} alt="" loading="lazy" style="width:100%;border-radius:12px;aspect-ratio:16/9;object-fit:cover" />}
+        <p><span class="tag">{p.data.status}</span> <span class="tag">{p.data.kind}</span>
+        {p.data.sample && <span class="tag sample">Edit me</span>}</p>
+        <h3>{p.data.title}</h3><p>{p.data.summary}</p>
+        <a href={`/projects/${p.id}/`}>Details →</a>
+      </article>
+    ))}
+  </div></section>
+</Base>

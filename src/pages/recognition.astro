@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+const links = [
+  ['IMDb','My IMDb profile — music, writing and visual storytelling credits.','https://www.imdb.com/name/nm18909341/'],
+  ['Google Knowledge Panel','The Google knowledge panel for ABM MAHI.','https://share.google/MLExpXdCfbLGzl6XZ'],
+  ['Wikidata','My Wikidata entry (Q141444655).','https://www.wikidata.org/wiki/Q141444655'],
+];
+---
+<Base title="Recognition" description="ABM MAHI on IMDb, Google Knowledge Panel and Wikidata — hobby and recognition links.">
+  <PageHead eyebrow="Recognition · Hobby" title="Elsewhere on the internet"
+    lead="Small footprints from the creative side of my life. These are hobby/recognition profiles, separate from my professional services." />
+  <section><div class="grid g3">
+    {links.map(([t,d,u]) => (
+      <article class="card reveal"><h3>{t}</h3><p>{d}</p>
+      <a href={u} rel="noopener" target="_blank">Visit ↗</a></article>
+    ))}
+  </div></section>
+</Base>

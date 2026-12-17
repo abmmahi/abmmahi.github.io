@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { getCollection, render } from 'astro:content';
+const items = (await getCollection('experience')).sort((a,b)=>a.data.order-b.data.order);
+const rendered = await Promise.all(items.map(async (e) => ({ e, Content: (await render(e)).Content })));
+const skills = (await getCollection('skills')).sort((a,b)=>a.data.order-b.data.order);
+---
+<Base title="Experience" description="Experience and education of ABM MAHI — page management, account security and recovery, content writing.">
+  <PageHead eyebrow="Experience" title="The road so far"
+    lead="2+ years of page management, security and writing work. Client names are never shared." />
+  <section><ol class="timeline">
+    {rendered.map(({e, Content}) => (
+      <li class="reveal">
+        <span class="tag">{e.data.kind}</span>
+        <h3 style="margin:.4rem 0">{e.data.role}</h3>
+        <p class="meta">{e.data.org}{e.data.period && <> · {e.data.period}</>}</p>
+        <div class="prose"><Content /></div>
+      </li>
+    ))}
+  </ol></section>
+  <section class="reveal"><h2>Skills</h2>
+    <ul class="chips">{skills.map(s => <li><b>{s.data.title}</b>{s.data.note && <> · {s.data.note}</>}</li>)}</ul>
+  </section>
+</Base>

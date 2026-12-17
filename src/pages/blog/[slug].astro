@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Embed from '../../components/Embed.astro';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({data}) => !data.draft);
+  return posts.map(p => ({ params: { slug: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const { Content } = await render(p);
+const more = (await getCollection('blog', ({data}) => !data.draft))
+  .filter(x => x.id !== p.id)
+  .sort((a,b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0,4);
+const fmt = (d: Date) => d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+---
+<Base title={p.data.title} description={p.data.description} image={p.data.cover || '/images/og.png'}>
+  <PageHead eyebrow={p.data.category} title={p.data.title} lead={fmt(p.data.date)} />
+  {p.data.sample && <p><span class="tag sample">Sample post — replace from the dashboard</span></p>}
+  {p.data.cover && <img src={p.data.cover} alt="" style="width:100%;border-radius:18px;border:1px solid var(--line)" />}
+  {p.data.embedUrl && <p><Embed url={p.data.embedUrl} title={p.data.title} /></p>}
+  <article class="prose"><Content /></article>
+  {more.length > 0 && (
+    <section class="reveal"><h2>More writings</h2>
+      <div class="grid g2">
+        {more.map(m => (
+          <article class="card"><span class="tag">{m.data.category}</span>
+            <h3>{m.data.title}</h3><p class="meta">{fmt(m.data.date)}</p>
+            <a href={`/blog/${m.id}/`}>Read →</a></article>
+        ))}
+      </div>
+    </section>
+  )}
+  <p><a href="/blog/">← All writings</a></p>
+</Base>

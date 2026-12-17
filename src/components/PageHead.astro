@@ -1,0 +1,10 @@
+---
+import Motif from './Motif.astro';
+interface Props { eyebrow: string; title: string; lead?: string }
+const { eyebrow, title, lead } = Astro.props;
+---
+<div class="reveal">
+  <p class="eyebrow" style="display:flex;align-items:center;gap:.6rem"><Motif /> {eyebrow}</p>
+  <h1 style="font-size:clamp(2.2rem,5vw,3.4rem);margin:.3rem 0">{title}</h1>
+  {lead && <p class="lead">{lead}</p>}
+</div>

@@ -1,0 +1,94 @@
+---
+import '../styles/global.css';
+import site from '../data/site.json';
+import Motif from '../components/Motif.astro';
+interface Props { title: string; description?: string; image?: string; noindex?: boolean }
+const { title, description = site.description, image = '/images/og.png', noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const fullTitle = title === 'Home' ? `${site.name} | ${site.tagline}` : `${title} | ${site.name}`;
+const path = Astro.url.pathname;
+const nav = [
+  ['Home','/'],['About','/about/'],['Services','/services/'],['Projects','/projects/'],
+  ['Experience','/experience/'],['Achievements','/achievements/'],['Blog','/blog/'],
+  ['Music','/music/'],['Contact','/contact/'],
+];
+const personLd = {
+  '@context':'https://schema.org','@type':'Person', name:'ABM MAHI',
+  jobTitle:'Social Media Security Expert, Writer & Social Media Manager',
+  url:'https://abmmahi.online', email:site.email,
+  address:{'@type':'PostalAddress',addressLocality:'Natore',addressCountry:'BD'},
+  sameAs:['https://github.com/abmmahi','https://t.me/abmmahee',
+    'https://www.imdb.com/name/nm18909341/','https://www.wikidata.org/wiki/Q141444655'],
+};
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <meta name="theme-color" content="#050914" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/images/icon-180.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ABM MAHI" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={new URL(image, Astro.site)} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ABM MAHI — Security Expert, Writer, Social Media Management" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={fullTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={new URL(image, Astro.site)} />
+  <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="/"><Motif /> ABM MAHI</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+      <nav class="main" id="mainNav" aria-label="Main">
+        {nav.map(([label, href]) => (
+          <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>
+        ))}
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <slot />
+  </main>
+  <footer class="site">
+    <div class="wrap">
+      <strong style="color:var(--text)">ABM MAHI</strong> · {site.location} · {site.availability}
+      <nav aria-label="Footer">
+        <a href="/about/">About</a><a href="/services/">Services</a><a href="/projects/">Projects</a>
+        <a href="/blog/">Blog</a><a href="/music/">Music &amp; Recitation</a><a href="/recognition/">Recognition</a>
+        <a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
+      </nav>
+      <p>Security work is done through official channels only. No client names or screenshots are shared — privacy comes first.</p>
+      <p>© {new Date().getFullYear()} ABM MAHI. All rights reserved.</p>
+    </div>
+  </footer>
+  <script>
+    const btn = document.getElementById('menuBtn');
+    const navEl = document.getElementById('mainNav');
+    btn?.addEventListener('click', () => {
+      const open = navEl?.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(Boolean(open)));
+    });
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) document.body.classList.add('reduced');
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => reduced ? el.classList.add('in') : io.observe(el));
+  </script>
+</body>
+</html>

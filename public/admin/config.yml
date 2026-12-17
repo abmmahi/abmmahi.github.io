@@ -1,0 +1,141 @@
+# ABM MAHI admin dashboard (Sveltia CMS, Decap-compatible config)
+# Saving commits to the GitHub repo; the site rebuilds automatically.
+backend:
+  name: github
+  repo: abmmahi/abmmahi.github.io
+  branch: main
+# Sign-in: Sveltia CMS supports GitHub sign-in (OAuth or personal access
+# token). The owner must approve/configure auth before first use — see README.
+media_folder: public/images/uploads
+public_folder: /images/uploads
+site_url: https://abmmahi.online
+display_url: https://abmmahi.online
+logo_url: https://abmmahi.online/favicon.svg
+
+collections:
+  - name: blog
+    label: Blog posts
+    label_singular: Blog post
+    folder: src/content/blog
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} — {{date}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Short description, name: description, widget: text, required: false }
+      - { label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false }
+      - { label: Category, name: category, widget: select, options: [Writing, Security, Tech, Personal, Poetry], default: Writing }
+      - { label: Cover photo, name: cover, widget: image, required: false }
+      - { label: "Embed link (YouTube / Facebook / Instagram / Spotify)", name: embedUrl, widget: string, required: false }
+      - { label: "Draft (hidden until published)", name: draft, widget: boolean, default: false }
+      - { label: "Sample post marker", name: sample, widget: boolean, default: false }
+      - { label: Your writing, name: body, widget: markdown }
+
+  - name: projects
+    label: Projects
+    label_singular: Project
+    folder: src/content/projects
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} — {{status}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Short summary, name: summary, widget: text }
+      - { label: Status, name: status, widget: select, options: ["Live", "Completed — not released", "Upcoming", "Vision"] }
+      - { label: Kind, name: kind, widget: string, default: Project }
+      - { label: Photo / screenshot, name: image, widget: image, required: false }
+      - { label: Link, name: link, widget: string, required: false }
+      - { label: "Order (smaller = first)", name: order, widget: number, default: 99 }
+      - { label: "Sample marker", name: sample, widget: boolean, default: false }
+      - { label: Details, name: body, widget: markdown }
+
+  - name: achievements
+    label: Achievements
+    label_singular: Achievement
+    folder: src/content/achievements
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: "Issued by", name: issuer, widget: string, required: false }
+      - { label: "Date (text, e.g. 2026)", name: date, widget: string, required: false }
+      - { label: Certificate photo, name: certificate, widget: image, required: false }
+      - { label: "Verify link", name: verifyUrl, widget: string, required: false }
+      - { label: "Order (smaller = first)", name: order, widget: number, default: 99 }
+      - { label: "Full story (what it is, how you earned it — A to Z)", name: body, widget: markdown }
+
+  - name: experience
+    label: Experience & Education
+    label_singular: Entry
+    folder: src/content/experience
+    create: true
+    slug: "{{slug}}"
+    summary: "{{role}} — {{period}}"
+    fields:
+      - { label: Role / title, name: role, widget: string }
+      - { label: Organisation, name: org, widget: string, required: false }
+      - { label: Period, name: period, widget: string, required: false }
+      - { label: Kind, name: kind, widget: select, options: [Experience, Education, Vision], default: Experience }
+      - { label: "Order (smaller = first)", name: order, widget: number, default: 99 }
+      - { label: Description, name: body, widget: markdown }
+
+  - name: skills
+    label: Skills
+    label_singular: Skill
+    folder: src/content/skills
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    fields:
+      - { label: Skill, name: title, widget: string }
+      - { label: Group, name: group, widget: string, default: Core }
+      - { label: "Short note", name: note, widget: string, required: false }
+      - { label: "Order (smaller = first)", name: order, widget: number, default: 99 }
+      - { label: Body, name: body, widget: markdown, required: false }
+
+  - name: music
+    label: "Music & Recitation (hobby)"
+    label_singular: Track
+    folder: src/content/music
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} — {{kind}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Kind, name: kind, widget: select, options: [Song, Recitation, Video], default: Song }
+      - { label: "Embed link (YouTube / Spotify / Audiomack)", name: embedUrl, widget: string, required: false }
+      - { label: Note, name: note, widget: text, required: false }
+      - { label: "Order (smaller = first)", name: order, widget: number, default: 99 }
+      - { label: Body, name: body, widget: markdown, required: false }
+
+  - name: settings
+    label: Site settings
+    files:
+      - label: General settings
+        name: general
+        file: src/data/site.json
+        fields:
+          - { label: Brand name, name: name, widget: string }
+          - { label: Tagline, name: tagline, widget: string }
+          - { label: "Site description (SEO)", name: description, widget: text }
+          - { label: Email, name: email, widget: string }
+          - { label: "Telegram username (without @)", name: telegram, widget: string }
+          - { label: "WhatsApp username", name: whatsappUsername, widget: string }
+          - { label: "WhatsApp number for wa.me link (optional, country code, digits only)", name: whatsappNumber, widget: string, required: false }
+          - { label: Location, name: location, widget: string }
+          - { label: Availability line, name: availability, widget: string }
+          - { label: "Portrait photo (hero)", name: portrait, widget: image, required: false }
+          - { label: "CV link (upload PDF, paste its path)", name: cvUrl, widget: string, required: false }
+          - label: Social links
+            name: socials
+            widget: list
+            fields:
+              - { label: Label, name: label, widget: string }
+              - { label: URL, name: url, widget: string }
+          - label: Homepage stats
+            name: stats
+            widget: list
+            fields:
+              - { label: Value, name: value, widget: string }
+              - { label: Label, name: label, widget: string }

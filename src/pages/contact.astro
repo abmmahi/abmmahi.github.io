@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import site from '../data/site.json';
+---
+<Base title="Contact" description="Contact ABM MAHI for account security, recovery, page management and content writing.">
+  <PageHead eyebrow="Contact" title="Start a conversation"
+    lead="Tell me what you need. I reply honestly about what is possible — official channels only, and I will never ask for your password or OTP." />
+  <section class="grid g2">
+    <div class="card reveal">
+      <h3>Direct</h3>
+      <p>Email<br/><a href={`mailto:${site.email}`}>{site.email}</a>
+        <button class="btn" type="button" id="copyEmail" style="margin-left:.6rem;padding:.3rem .8rem">Copy</button></p>
+      <p>Telegram<br/><a href={`https://t.me/${site.telegram}`} rel="noopener" target="_blank">@{site.telegram}</a></p>
+      <p>WhatsApp<br/><span class="meta">@{site.whatsappUsername} — search this username in WhatsApp.
+        {site.whatsappNumber
+          ? <a href={`https://wa.me/${site.whatsappNumber}`} rel="noopener" target="_blank"> Chat now ↗</a>
+          : ' (Direct chat link appears here if a number is published from the dashboard.)'}</span></p>
+      <p class="meta">{site.location} · {site.availability}</p>
+      {site.socials.map(s => <p><a href={s.url} rel="noopener" target="_blank">{s.label} ↗</a></p>)}
+    </div>
+    <form class="contact card reveal" id="contactForm">
+      <h3 style="margin:0">Send a message</h3>
+      <p class="meta" style="margin:0">This opens your email app with the message ready — nothing is sent until you press send there.</p>
+      <div><label for="f-name">Your name</label><input id="f-name" name="name" required autocomplete="name" /></div>
+      <div><label for="f-service">What do you need?</label>
+        <select id="f-service" name="service">
+          <option>Account security</option><option>Account recovery</option>
+          <option>Social media management</option><option>Content writing</option>
+          <option>Video / photo</option><option>Something else</option>
+        </select></div>
+      <div><label for="f-link">Profile / page link (optional)</label><input id="f-link" name="link" type="url" placeholder="https://…" /></div>
+      <div><label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="5" required></textarea></div>
+      <button class="btn primary" type="submit">Open in my email app</button>
+    </form>
+  </section>
+  <script define:vars={{ email: site.email }}>
+    document.getElementById('copyEmail')?.addEventListener('click', async (e) => {
+      try { await navigator.clipboard.writeText(email); e.currentTarget.textContent = 'Copied ✓'; }
+      catch { e.currentTarget.textContent = email; }
+    });
+    document.getElementById('contactForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const f = new FormData(e.currentTarget);
+      const subject = encodeURIComponent(`[${f.get('service')}] Message from ${f.get('name')}`);
+      const body = encodeURIComponent(
+        `Name: ${f.get('name')}
+Service: ${f.get('service')}
+Link: ${f.get('link') || '-'}
+
+${f.get('message')}`);
+      window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+    });
+  </script>
+</Base>

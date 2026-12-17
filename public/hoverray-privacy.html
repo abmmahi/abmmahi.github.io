@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="description" content="Privacy policy for the HoverRay by MaheeX Chrome extension."/>
+<meta name="theme-color" content="#050914"/>
+<link rel="canonical" href="https://abmmahi.online/hoverray-privacy.html"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<title>HoverRay — Privacy Policy</title>
+<!-- Content copied faithfully 2026-12-17 from the live page (repo HEAD 7aa6600) during Step 5 go-live prep; only restyled to the new site design. URL unchanged. -->
+<style>
+:root{--bg:#050914;--panel:#0b1226;--text:#e9eef9;--muted:#a7b3c9;--border:#1e2a4a;--accent:#2dd4ee;--accent2:#a78bfa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 85% -10%,rgba(124,58,237,.22),transparent 60%),radial-gradient(700px 420px at -10% 0,rgba(45,212,238,.14),transparent 55%),var(--bg);color:var(--text);font:16px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Bengali",sans-serif}
+main{max-width:46rem;margin:0 auto;padding:2.5rem 1.25rem 1.5rem}
+header.top{display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem;letter-spacing:.02em}
+header.top strong{font-size:1.25rem}header.top .muted{color:var(--muted)}
+header.top::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--accent);box-shadow:0 0 0 .35rem rgba(45,212,238,.15)}
+h1{font-size:clamp(1.7rem,5vw,2.2rem);line-height:1.2;margin:1rem 0 .5rem}
+h2{font-size:1.25rem;margin:2.1rem 0 .6rem}p{margin:0 0 .8rem}
+code{background:var(--panel);border:1px solid var(--border);padding:0 .35rem;border-radius:.35rem;font-size:.9em;overflow-wrap:anywhere}
+a{color:var(--accent)}a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.muted{color:var(--muted)}.card{background:var(--panel);border:1px solid var(--border);border-radius:1rem;padding:1.1rem 1.25rem;margin:1rem 0}
+.btn{display:inline-block;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#04101c;font-weight:700;text-decoration:none;padding:.65rem 1.1rem;border-radius:.7rem;min-height:44px}
+details{border:1px solid var(--border);border-radius:.8rem;padding:.65rem 1rem;margin:.6rem 0;background:var(--panel)}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}details p{margin:.6rem 0 .2rem}
+ul{padding-left:1.25rem}li{margin:.3rem 0}
+footer{max-width:46rem;margin:0 auto;padding:1rem 1.25rem 2.5rem;color:var(--muted);font-size:.9rem;text-align:center;border-top:1px solid var(--border)}
+</style>
+</head><body><main><header class="top"><strong>HoverRay</strong><span class="muted">by MaheeX</span></header><h1>HoverRay — Privacy Policy</h1><p><em>Last updated: 2026-11-14 · Applies to HoverRay v1.0.0 · Owner: ABM MAHI</em></p>
+<p>HoverRay needs no account, contains no analytics, no advertising and no trackers, and has no server of its own.</p>
+<h2>Stored on your device only (chrome.storage.local)</h2>
+<ul>
+<li><strong>Settings</strong> (theme, delays, platform toggles, allow/block lists).</li>
+<li><strong>Saved links</strong> you chose to save (URL, title, domain, date).</li>
+<li><strong>Metadata cache</strong> of previews you recently triggered (titles, descriptions, image URLs, article-type flags), automatically expiring and size-capped.</li>
+</ul>
+<p>Nothing is synced to any cloud by HoverRay. You can remove it all: <em>Settings → Cache → Clear cache</em>, <em>Settings → Your data → Delete all saved links / Reset settings</em>, or remove the extension.</p>
+<h2>Network requests HoverRay makes</h2>
+<p>HoverRay can only preview a link by asking the destination for its public metadata. <strong>When you hover a link (or keyboard-focus it) and the preview delay passes, the extension requests that link&#x27;s URL from the destination site.</strong> Details:</p>
+<ul>
+<li>Requests are plain <code>GET</code>s sent from the extension&#x27;s background worker with <strong>no cookies, no login, no referrer</strong> (<code>credentials: omit</code>, <code>referrerPolicy: no-referrer</code>). The destination site sees your IP address and a browser User-Agent, as with any request.</li>
+<li><strong>YouTube links:</strong> <code>www.youtube.com/oembed</code> and the video&#x27;s public watch page.</li>
+<li><strong>GitHub repository links:</strong> <code>api.github.com/repos/&lt;owner&gt;/&lt;repo&gt;</code> (the owner/repo from the link).</li>
+<li><strong>Wikipedia links:</strong> <code>&lt;lang&gt;.wikipedia.org</code> REST/Action API for the article title in the link.</li>
+<li><strong>Preview images and favicons</strong> are fetched by the extension from the URLs the destination page declares.</li>
+<li><strong>Page images:</strong> when a page has no preview image, up to 3 images found in its content are fetched by the extension to show a small picture strip (turn off in Settings → Show images found on the page).</li>
+<li><strong>Reading mode</strong> re-requests the article page when you press Expand.</li>
+<li>Requests are never made for local/private addresses, <code>javascript:</code>/<code>data:</code>/<code>file:</code> links, or URLs containing a username/password.</li>
+<li>If you turn off the &quot;Other links&quot; platform but leave Products or Reading on, HoverRay may still request ordinary pages in order to detect whether they are products/articles, and then shows nothing. Turn all three off to stop this.</li>
+<li>HoverRay&#x27;s own developers receive <strong>nothing</strong>. No URLs, no history, no usage data.</li>
+</ul>
+<h2>Never collected</h2>
+<p>Browsing history for analytics, passwords, form contents, personal information, page contents beyond the public metadata/text of links you hover, advertising identifiers, hidden tracking IDs.</p>
+<h2>Permissions</h2>
+<p>See README → <em>Permissions</em>. Host access to all sites exists solely so previews can work on any page and fetch link metadata.</p>
+<h2>The developer link</h2>
+<p>The word &quot;Mahee&quot; in the footer is a normal link to <a href="https://abmmahi.github.io/">https://abmmahi.github.io/</a>. It only loads if you click it.</p>
+<h2>Contact</h2>
+<p>ABM MAHI — <a href="mailto:abmmahi@yahoo.com">abmmahi@yahoo.com</a> — <a href="https://abmmahi.github.io/">https://abmmahi.github.io/</a></p></main><footer>Developed by <a href="https://abmmahi.github.io/">Mahee</a> · <a href="hoverray-privacy.html">Privacy</a> · <a href="hoverray-support.html">Support</a></footer></body></html>

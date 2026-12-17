@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import OrbitHero from '../components/OrbitHero.astro';
+import site from '../data/site.json';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('blog', ({data}) => !data.draft))
+  .sort((a,b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0,4);
+const projects = (await getCollection('projects')).sort((a,b)=>a.data.order-b.data.order).slice(0,3);
+const fmt = (d: Date) => d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+---
+<Base title="Home">
+  <div class="hero hero-home">
+    <div class="hero-copy">
+      <p class="eyebrow">{site.availability} · {site.location}</p>
+      <h1>Your accounts,<br/><span class="grad">secure &amp; growing.</span></h1>
+      <p class="lead">I am <strong style="color:var(--text)">ABM MAHI</strong> — security expert, writer and social media
+      manager. I help creators, public figures and online businesses protect their accounts, recover access
+      through <strong style="color:var(--text)">official channels only</strong>, and grow with honest content.</p>
+      <p class="hero-actions">
+        <a class="btn primary" href="/contact/">Start a conversation</a>
+        <a class="btn" href="/services/">See services</a>
+        {site.cvUrl && <a class="btn" href={site.cvUrl}>Download CV</a>}
+      </p>
+    </div>
+    <OrbitHero />
+  </div>
+
+  <div class="stats reveal">
+    {site.stats.map(s => <div class="stat"><b>{s.value}</b><span>{s.label}</span></div>)}
+  </div>
+
+  <section class="reveal">
+    <div class="sec-head"><h2>What I do</h2><a href="/services/">All services →</a></div>
+    <div class="grid g3">
+      <article class="card"><span class="tag">Security</span><h3>Security &amp; Recovery</h3>
+        <p>Account hardening and recovery help for Facebook, Instagram and YouTube — official channels only, no shortcuts, no false promises.</p></article>
+      <article class="card"><span class="tag">Management</span><h3>Social Media Management</h3>
+        <p>Page management, planning and publishing that keeps your presence consistent. 6+ pages managed, 4 running now.</p></article>
+      <article class="card"><span class="tag">Writing &amp; Media</span><h3>Writing &amp; Visual Stories</h3>
+        <p>Content writing in Bangla and English, video editing and photography — stories people actually stop for.</p></article>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="sec-head"><h2>Selected work</h2><a href="/projects/">All projects →</a></div>
+    <div class="grid g3">
+      {projects.map(p => (
+        <article class="card">
+          <span class="tag">{p.data.status}</span>
+          <h3>{p.data.title}</h3><p>{p.data.summary}</p>
+          <a href={`/projects/${p.id}/`}>Read more →</a>
+        </article>
+      ))}
+    </div>
+    <p class="meta">Client work is never shown with names or screenshots — privacy and trust come first.</p>
+  </section>
+
+  <section class="reveal">
+    <div class="sec-head"><h2>Latest writings</h2><a href="/blog/">All writings →</a></div>
+    {posts.length ? (
+      <div class="grid g2">
+        {posts.map(p => (
+          <article class="card">
+            <span class="tag">{p.data.category}</span>
+            {p.data.sample && <span class="tag sample">Sample</span>}
+            <h3>{p.data.title}</h3>
+            <p class="meta">{fmt(p.data.date)}</p>
+            <p>{p.data.description}</p>
+            <a href={`/blog/${p.id}/`}>Read →</a>
+          </article>
+        ))}
+      </div>
+    ) : <p class="lead">Writings are on the way.</p>}
+  </section>
+
+  <section class="card reveal" style="text-align:center">
+    <h2>Need a secure account or great content?</h2>
+    <p class="lead" style="margin:0 auto 1.2rem">Every project is different, so there are no fixed prices here.
+    Tell me what you need, and I will tell you honestly if and how I can help.</p>
+    <a class="btn primary" href="/contact/">Contact ABM MAHI</a>
+  </section>
+</Base>

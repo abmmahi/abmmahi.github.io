@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+const services = [
+  ['Security','Account Security & Recovery','Hardening, two-factor setup, access audits, and recovery help for Facebook, Instagram and YouTube. Official channels only — I will never ask for your password, and I will never promise what a platform does not allow.'],
+  ['Management','Social Media Management','Page setup, content planning, publishing and day-to-day management. 6+ pages managed so far, 4 currently running.'],
+  ['Writing','Content Writing','Posts, captions, blogs and scripts in Bangla and English — written for people first, algorithms second.'],
+  ['Media','Video & Photo','Short-form video editing and photography for pages and brands, from idea to final cut.'],
+];
+const steps = [
+  ['1 · Message','Tell me your problem or goal — platform, page link, what happened.'],
+  ['2 · Honest assessment','I check what is possible through official channels and tell you plainly. No false hope.'],
+  ['3 · The work','We agree on scope and timeline. Every project is different, so pricing is per project, never fixed here.'],
+  ['4 · Delivery & safety','You get the result plus simple steps to stay secure afterwards.'],
+];
+const faqs = [
+  ['Do you guarantee account recovery?','No honest person can. Platforms decide. I work only through official channels and tell you the real chances before we start.'],
+  ['Will you ask for my password?','Never. Anyone asking for your password or OTP is a red flag — including someone using my name.'],
+  ['What does it cost?','There is no fixed price list. Cost and timeline depend on the work; message me and I will quote honestly.'],
+  ['Will my name or screenshots be shared?','Never. No client names, screenshots or testimonials are published. Your privacy is part of the service.'],
+  ['Where else can I hire you?','I am also on Fiverr, Upwork and other marketplaces — or simply message me here.'],
+];
+---
+<Base title="Services" description="Account security & recovery, social media management, content writing and video/photo services by ABM MAHI. Official channels only.">
+  <PageHead eyebrow="Services" title="What I can do for you"
+    lead="For creators, public figures, online businesses — everyone. No fixed prices: every project is different, and timelines depend on the work." />
+  <section><div class="grid g2">
+    {services.map(([tag,t,d]) => <article class="card reveal"><span class="tag">{tag}</span><h3>{t}</h3><p>{d}</p></article>)}
+  </div></section>
+  <section class="reveal"><h2>How it works</h2>
+    <div class="grid g2">{steps.map(([t,d]) => <article class="card"><h3>{t}</h3><p>{d}</p></article>)}</div>
+  </section>
+  <section class="reveal"><h2>Questions</h2>
+    {faqs.map(([q,a]) => <details class="card" style="margin-bottom:.8rem"><summary><strong>{q}</strong></summary><p>{a}</p></details>)}
+  </section>
+  <p><a class="btn primary" href="/contact/">Tell me what you need</a></p>
+</Base>

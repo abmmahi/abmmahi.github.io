@@ -1,0 +1,26 @@
+---
+interface Props { url?: string; title?: string }
+const { url, title = 'Embedded media' } = Astro.props;
+function embedSrc(u?: string): string | null {
+  if (!u) return null;
+  try {
+    const x = new URL(u);
+    if (x.hostname.includes('youtube.com') && x.searchParams.get('v'))
+      return `https://www.youtube-nocookie.com/embed/${x.searchParams.get('v')}`;
+    if (x.hostname === 'youtu.be') return `https://www.youtube-nocookie.com/embed${x.pathname}`;
+    if (x.hostname.includes('spotify.com')) return `https://open.spotify.com/embed${x.pathname}`;
+    if (x.hostname.includes('instagram.com')) return `https://www.instagram.com${x.pathname.replace(/\/?$/, '/')}embed`;
+    if (x.hostname.includes('facebook.com'))
+      return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(u)}&show_text=false`;
+    return null;
+  } catch { return null; }
+}
+const src = embedSrc(url);
+---
+{src
+  ? <iframe class="embed" src={src} title={title} loading="lazy" allowfullscreen
+      referrerpolicy="strict-origin-when-cross-origin"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+  : url
+    ? <p><a href={url} rel="noopener" target="_blank">Open link ↗</a></p>
+    : null}

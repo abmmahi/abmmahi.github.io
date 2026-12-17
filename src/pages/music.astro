@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Embed from '../components/Embed.astro';
+import { getCollection } from 'astro:content';
+const items = (await getCollection('music')).sort((a,b)=>a.data.order-b.data.order);
+---
+<Base title="Music & Recitation" description="Music and poetry recitation by ABM MAHI — a hobby, just for the love of it.">
+  <PageHead eyebrow="Hobby, not profession" title="Music & Recitation"
+    lead="This page is just for the love of it — songs I have written and poetry I recite. My profession lives on the Services page; my heart lives a little here too." />
+  <section><div class="grid g2">
+    {items.map(m => (
+      <article class="card reveal">
+        <span class="tag">{m.data.kind}</span>
+        <h3>{m.data.title}</h3>
+        <p>{m.data.note}</p>
+        {m.data.embedUrl
+          ? <Embed url={m.data.embedUrl} title={m.data.title} />
+          : <p class="meta">Embed link can be added from the dashboard.</p>}
+      </article>
+    ))}
+  </div></section>
+</Base>

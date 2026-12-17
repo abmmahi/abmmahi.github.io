@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  const items = await getCollection('achievements');
+  return items.map(a => ({ params: { slug: a.id }, props: { a } }));
+}
+const { a } = Astro.props;
+const { Content } = await render(a);
+---
+<Base title={a.data.title} description={`Achievement: ${a.data.title}${a.data.issuer ? ' — ' + a.data.issuer : ''}`}>
+  <PageHead eyebrow="Achievement" title={a.data.title}
+    lead={[a.data.issuer, a.data.date].filter(Boolean).join(' · ') || undefined} />
+  {a.data.certificate && (
+    <figure>
+      <img src={a.data.certificate} alt={`Certificate: ${a.data.title}`}
+        style="width:100%;border-radius:18px;border:1px solid var(--line)" />
+      <figcaption>Certificate — {a.data.title}</figcaption>
+    </figure>
+  )}
+  <div class="prose"><Content /></div>
+  {a.data.verifyUrl && <p><a class="btn" href={a.data.verifyUrl} rel="noopener" target="_blank">Verify ↗</a></p>}
+  <p><a href="/achievements/">← All achievements</a></p>
+</Base>
