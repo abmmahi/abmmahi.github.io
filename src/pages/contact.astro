@@ -15,7 +15,7 @@ import site from '../data/site.json';
       <p>WhatsApp<br/><span class="meta">@{site.whatsappUsername} — search this username in WhatsApp.
         {site.whatsappNumber
           ? <a href={`https://wa.me/${site.whatsappNumber}`} rel="noopener" target="_blank"> Chat now ↗</a>
-          : ' (Direct chat link appears here if a number is published from the dashboard.)'}</span></p>
+          : ''}</span></p>
       <p class="meta">{site.location} · {site.availability}</p>
       {site.socials.map(s => <p><a href={s.url} rel="noopener" target="_blank">{s.label} ↗</a></p>)}
     </div>

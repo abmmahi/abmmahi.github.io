@@ -15,7 +15,7 @@ const items = (await getCollection('achievements')).sort((a,b)=>a.data.order-b.d
               aria-label={`View certificate: ${a.data.title}`}>
               <img class="cert-img" src={a.data.certificate} alt={`Certificate: ${a.data.title}`} loading="lazy" />
             </button>
-          : <div class="cert-empty">Certificate photo can be added<br/>from the dashboard</div>}
+          : <div class="cert-empty">Certificate</div>}
         <h3>{a.data.title}</h3>
         <p class="meta">{a.data.issuer}{a.data.date && <> · {a.data.date}</>}</p>
         <a href={`/achievements/${a.id}/`}>Read the full story →</a>

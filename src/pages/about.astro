@@ -30,6 +30,5 @@ const skills = (await getCollection('skills')).sort((a,b)=>a.data.order-b.data.o
     <ul class="chips">
       {skills.map(s => <li><b>{s.data.title}</b>{s.data.note && <> · {s.data.note}</>}</li>)}
     </ul>
-    <p class="meta">Skills are managed from the admin dashboard.</p>
   </section>
 </Base>

@@ -3,7 +3,7 @@ title: "Sample post — replace me from the dashboard"
 description: "This is a clearly marked sample so you can see how a blog post looks. Delete it or edit it in /admin."
 date: 2026-12-17
 category: "Writing"
-draft: false
+draft: true
 sample: true
 ---
 

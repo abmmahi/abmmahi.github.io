@@ -16,7 +16,7 @@ const items = (await getCollection('music')).sort((a,b)=>a.data.order-b.data.ord
         <p>{m.data.note}</p>
         {m.data.embedUrl
           ? <Embed url={m.data.embedUrl} title={m.data.title} />
-          : <p class="meta">Embed link can be added from the dashboard.</p>}
+          : null}
       </article>
     ))}
   </div></section>
