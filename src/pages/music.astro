@@ -1,23 +1,8 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
-import Embed from '../components/Embed.astro';
-import { getCollection } from 'astro:content';
-const items = (await getCollection('music')).sort((a,b)=>a.data.order-b.data.order);
 ---
-<Base title="Music & Recitation" description="Music and poetry recitation by ABM MAHI — a hobby, just for the love of it.">
-  <PageHead eyebrow="Hobby" title="Music & Recitation"
-    lead="Songs I have written and poetry I recite — a hobby, kept separate from my professional work." />
-  <section><div class="grid g2">
-    {items.map(m => (
-      <article class="card reveal">
-        <span class="tag">{m.data.kind}</span>
-        <h3>{m.data.title}</h3>
-        <p>{m.data.note}</p>
-        {m.data.embedUrl
-          ? <Embed url={m.data.embedUrl} title={m.data.title} />
-          : null}
-      </article>
-    ))}
-  </div></section>
-</Base>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" />
+<title>Voice & Verse | ABM MAHI</title>
+<link rel="canonical" href="https://abmmahi.online/voice/" />
+<meta http-equiv="refresh" content="0; url=/voice/" />
+</head><body><p>This page moved to <a href="/voice/">Voice &amp; Verse</a>.</p></body></html>

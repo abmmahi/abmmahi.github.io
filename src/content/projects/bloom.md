@@ -3,7 +3,7 @@ title: "Bloom"
 summary: "A personal period-tracker app, currently in the making."
 status: "Upcoming"
 kind: "Personal app"
-order: 3
+order: 4
 sample: false
 ---
 

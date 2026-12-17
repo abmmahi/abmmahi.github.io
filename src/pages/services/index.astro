@@ -1,6 +1,9 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import SocialIcons from '../../components/SocialIcons.astro';
+import { getCollection } from 'astro:content';
+const svcEntries = (await getCollection('services')).sort((a,b)=>a.data.order-b.data.order);
 const services = [
   ['Security','Account Security & Recovery','Hardening, two-factor setup, access audits, and recovery help for Facebook, Instagram and YouTube. Official channels only — I will never ask for your password, and I will never promise what a platform does not allow.'],
   ['Management','Social Media Management','Page setup, content planning, publishing and day-to-day management. 6+ pages managed so far, 4 currently running.'],
@@ -25,7 +28,12 @@ const faqs = [
   <PageHead eyebrow="Services" title="Security. Management. Writing."
     lead="For creators, public figures and online businesses. Every project is scoped individually — pricing and timelines depend on the work." />
   <section><div class="grid g2">
-    {services.map(([tag,t,d]) => <article class="card reveal"><span class="tag">{tag}</span><h3>{t}</h3><p>{d}</p></article>)}
+    {svcEntries.map(s => (
+      <a class="card card-link reveal" href={`/services/${s.id}/`}>
+        <span class="tag">{s.data.tag}</span><h3>{s.data.title}</h3><p>{s.data.summary}</p>
+        <span class="card-arrow" aria-hidden="true">→</span>
+      </a>
+    ))}
   </div></section>
   <section class="reveal"><h2>How it works</h2>
     <div class="grid g2">{steps.map(([t,d]) => <article class="card"><h3>{t}</h3><p>{d}</p></article>)}</div>
@@ -34,5 +42,6 @@ const faqs = [
     {faqs.map(([q,a]) => <details class="card" style="margin-bottom:.8rem"><summary><strong>{q}</strong></summary><p>{a}</p></details>)}
   </section>
   <p class="meta">All security and recovery work is done through official platform channels only. Client names and screenshots are never shared.</p>
-  <p><a class="btn primary" href="/contact/">Tell me what you need</a></p>
+  <section class="reveal"><h2>Find me here</h2><SocialIcons /></section>
+  <p><a class="btn primary glow-hover" href="/contact/">Tell me what you need</a></p>
 </Base>

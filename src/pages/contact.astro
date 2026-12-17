@@ -2,22 +2,19 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import site from '../data/site.json';
+import SocialIcons from '../components/SocialIcons.astro';
 ---
 <Base title="Contact" description="Contact ABM MAHI for account security, recovery, page management and content writing.">
   <PageHead eyebrow="Contact" title="Let's talk."
     lead="Tell me what you need. I will reply honestly about what is possible — and I will never ask for your password or OTP." />
   <section class="grid g2">
-    <div class="card reveal">
+    <div class="card reveal contact-direct">
       <h3>Direct</h3>
-      <p>Email<br/><a href={`mailto:${site.email}`}>{site.email}</a>
-        <button class="btn" type="button" id="copyEmail" style="margin-left:.6rem;padding:.3rem .8rem">Copy</button></p>
-      <p>Telegram<br/><a href={`https://t.me/${site.telegram}`} rel="noopener" target="_blank">@{site.telegram}</a></p>
-      <p>WhatsApp<br/><span class="meta">@{site.whatsappUsername} — search this username in WhatsApp.
-        {site.whatsappNumber
-          ? <a href={`https://wa.me/${site.whatsappNumber}`} rel="noopener" target="_blank"> Chat now ↗</a>
-          : ''}</span></p>
+      <p><a href={`mailto:${site.email}`}>{site.email}</a>
+        <button class="btn copy-btn" type="button" id="copyEmail">Copy</button></p>
       <p class="meta">{site.location} · {site.availability}</p>
-      {site.socials.map(s => <p><a href={s.url} rel="noopener" target="_blank">{s.label} ↗</a></p>)}
+      <SocialIcons />
+      <p class="meta">WhatsApp: search <strong>@{site.whatsappUsername}</strong> in WhatsApp.{site.whatsappNumber && <> <a href={`https://wa.me/${site.whatsappNumber}`} rel="noopener" target="_blank">Chat now ↗</a></>}</p>
     </div>
     <form class="contact card reveal" id="contactForm">
       <h3 style="margin:0">Send a message</h3>

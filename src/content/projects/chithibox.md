@@ -3,7 +3,7 @@ title: "ChithiBox"
 summary: "A personal app that is completed, but not released yet."
 status: "Completed — not released"
 kind: "Personal app"
-order: 4
+order: 5
 sample: false
 ---
 

@@ -8,19 +8,19 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB',{day:'numeric',month:'shor
 ---
 <Base title="Blog" description="Writings by ABM MAHI — in Bangla and English, on security, writing, and life.">
   <PageHead eyebrow="Blog" title="Writing, in the open."
-    lead="Notes on security, social media and the craft of writing — in Bangla and English." />
+    lead="Notes on security, social media and the craft of writing — in Bangla and English, gathered here from wherever they were first published." />
   <section>
     {posts.length ? <div class="grid g2">
       {posts.map(p => (
-        <article class="card reveal">
-          {p.data.cover && <img src={p.data.cover} alt="" loading="lazy" style="width:100%;border-radius:12px;aspect-ratio:16/9;object-fit:cover" />}
-          <p><span class="tag">{p.data.category}</span></p>
+        <a class="card card-link reveal" href={`/blog/${p.id}/`}>
+          {p.data.cover && <img src={p.data.cover} alt="" loading="lazy" class="card-img" />}
+          <span class="tag">{p.data.category}</span>
           <h3>{p.data.title}</h3>
           <p class="meta">{fmt(p.data.date)}</p>
           <p>{p.data.description}</p>
-          <a href={`/blog/${p.id}/`}>Read →</a>
-        </article>
+          <span class="card-arrow" aria-hidden="true">→</span>
+        </a>
       ))}
-    </div> : <p class="lead">The first post is coming soon.</p>}
+    </div> : <p class="lead">Writings are on the way — new pieces in Bangla and English, published here first.</p>}
   </section>
 </Base>

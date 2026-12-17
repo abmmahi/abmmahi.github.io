@@ -26,7 +26,7 @@ collections:
       - { label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false }
       - { label: Category, name: category, widget: select, options: [Writing, Security, Tech, Personal, Poetry], default: Writing }
       - { label: Cover photo, name: cover, widget: image, required: false }
-      - { label: "Embed link (YouTube / Facebook / Instagram / Spotify)", name: embedUrl, widget: string, required: false }
+      - { label: "Embed link — paste the link where you published it (YouTube / Facebook / Instagram / Spotify / any site)", name: embedUrl, widget: string, required: false }
       - { label: "Draft (hidden until published)", name: draft, widget: boolean, default: false }
       - { label: "Sample post marker", name: sample, widget: boolean, default: false }
       - { label: Your writing, name: body, widget: markdown }
@@ -45,6 +45,7 @@ collections:
       - { label: Kind, name: kind, widget: string, default: Project }
       - { label: Photo / screenshot, name: image, widget: image, required: false }
       - { label: Link, name: link, widget: string, required: false }
+      - { label: "Embed preview link (shown inside the card)", name: embedUrl, widget: string, required: false }
       - { label: "Order (smaller = first)", name: order, widget: number, default: 99 }
       - { label: "Sample marker", name: sample, widget: boolean, default: false }
       - { label: Details, name: body, widget: markdown }
@@ -95,7 +96,7 @@ collections:
       - { label: Body, name: body, widget: markdown, required: false }
 
   - name: music
-    label: "Music & Recitation (hobby)"
+    label: "Voice & Verse (music, recitation, speeches)"
     label_singular: Track
     folder: src/content/music
     create: true
@@ -103,11 +104,25 @@ collections:
     summary: "{{title}} — {{kind}}"
     fields:
       - { label: Title, name: title, widget: string }
-      - { label: Kind, name: kind, widget: select, options: [Song, Recitation, Video], default: Song }
+      - { label: Kind, name: kind, widget: select, options: [Song, Recitation, Speech, Talk, Video], default: Song }
       - { label: "Embed link (YouTube / Spotify / Audiomack)", name: embedUrl, widget: string, required: false }
       - { label: Note, name: note, widget: text, required: false }
       - { label: "Order (smaller = first)", name: order, widget: number, default: 99 }
       - { label: Body, name: body, widget: markdown, required: false }
+
+  - name: services
+    label: Services
+    label_singular: Service
+    folder: src/content/services
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    fields:
+      - { label: Tag, name: tag, widget: string, default: Service }
+      - { label: Title, name: title, widget: string }
+      - { label: Short summary, name: summary, widget: text }
+      - { label: "Order (smaller = first)", name: order, widget: number, default: 99 }
+      - { label: "Full explanation (detail page)", name: body, widget: markdown }
 
   - name: settings
     label: Site settings

@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import OrbitHero from '../components/OrbitHero.astro';
 import PageHead from '../components/PageHead.astro';
+import SocialIcons from '../components/SocialIcons.astro';
+import site from '../data/site.json';
 import { getCollection } from 'astro:content';
 const skills = (await getCollection('skills')).sort((a,b)=>a.data.order-b.data.order);
 ---
@@ -13,21 +15,46 @@ const skills = (await getCollection('skills')).sort((a,b)=>a.data.order-b.data.o
       professionally as <strong style="color:var(--text)">ABM MAHI</strong>.</p>
       <p>For 2+ years I have managed pages for creators and public figures — 6+ pages managed, 4 running
       today — secured accounts, and recovered access through official channels for 7+ accounts. I write and
-      edit in Bangla and English, and alongside client work I build my own tools: two Chrome extensions are
-      already public.</p>
+      edit in Bangla and English, and alongside client work I build my own tools: three Chrome extensions are
+      already published, with personal apps on the way.</p>
       <p>I study Computer Science and Technology at Pabna Polytechnic Institute. My principles are simple:
       honesty, consistency, purpose. Client work stays private — always.</p>
-      <p>OrveXis Media is the agency I dream of building one day. It has never operated — I present it as a
-      vision, not a business.</p>
-      <p>Beyond work, I write songs and recite poetry — a hobby I keep on the{" "}
-      <a href="/music/">Music &amp; Recitation</a> page.</p>
     </div>
     <OrbitHero calm />
   </div>
+
+  <div class="stats reveal">
+    {site.stats.map(s => <div class="stat"><b>{s.value}</b><span>{s.label}</span></div>)}
+  </div>
+
+  <section class="reveal">
+    <h2>What I do</h2>
+    <div class="grid g3">
+      <a class="card card-link" href="/services/security-recovery/"><span class="tag">Security</span><h3>Security &amp; Recovery</h3><p>Official channels only — hardening, audits and recovery help.</p><span class="card-arrow" aria-hidden="true">→</span></a>
+      <a class="card card-link" href="/services/social-media-management/"><span class="tag">Management</span><h3>Social Media Management</h3><p>Planning, publishing and day-to-day page care.</p><span class="card-arrow" aria-hidden="true">→</span></a>
+      <a class="card card-link" href="/services/writing-visual-stories/"><span class="tag">Writing &amp; Media</span><h3>Writing &amp; Visual Stories</h3><p>Bangla and English content, video and photography.</p><span class="card-arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
   <section class="reveal">
     <h2>Skills</h2>
     <ul class="chips">
       {skills.map(s => <li><b>{s.data.title}</b>{s.data.note && <> · {s.data.note}</>}</li>)}
     </ul>
+  </section>
+
+  <section class="reveal prose">
+    <h2>The dream on record</h2>
+    <p>OrveXis Media is the agency I dream of building one day. It has never operated or taken clients —
+    I present it as a vision, not a business. If it ever launches, this site will say so.</p>
+    <h2>Beyond work</h2>
+    <p>I write songs, recite poetry and speak on stage — a hobby I keep on the
+    <a href="/voice/">Voice &amp; Verse</a> page, just for the love of it.</p>
+  </section>
+
+  <section class="reveal">
+    <h2>Find me here</h2>
+    <SocialIcons />
+    <p style="margin-top:1.4rem"><a class="btn primary glow-hover" href="/contact/">Start a conversation</a></p>
   </section>
 </Base>

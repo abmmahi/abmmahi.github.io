@@ -4,67 +4,74 @@ interface Props { calm?: boolean }
 const { calm = false } = Astro.props;
 ---
 <div class={`orbit-wrap${calm ? ' calm' : ''}`}>
-  <div class="portrait">
-    {site.portrait
-      ? (site.portrait === '/images/abm-mahi-portrait.webp'
-        ? <picture><source srcset={site.portrait} type="image/webp" /><img src="/images/abm-mahi-portrait.jpg" alt="Portrait of ABM MAHI" width="800" height="1000" fetchpriority="high" /></picture>
-        : <img src={site.portrait} alt="Portrait of ABM MAHI" width="800" height="1000" fetchpriority="high" />)
-      : <span class="monogram" role="img" aria-label="ABM MAHI">M</span>}
+  <div class="orbit-stage">
+    <svg class="orbit-svg orbit-back" viewBox="0 0 520 650" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="orbitGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#2dd4ee"/><stop offset="1" stop-color="#a78bfa"/>
+        </linearGradient>
+      </defs>
+      <ellipse cx="260" cy="445" rx="240" ry="85" transform="rotate(-8 260 445)" class="orbit-ring faint"/>
+      <ellipse cx="260" cy="445" rx="240" ry="85" transform="rotate(-8 260 445)" class="orbit-ring back"/>
+    </svg>
+    <div class="portrait">
+      {site.portrait
+        ? (site.portrait === '/images/abm-mahi-portrait.webp'
+          ? <picture><source srcset={site.portrait} type="image/webp" /><img src="/images/abm-mahi-portrait.jpg" alt="Portrait of ABM MAHI" width="800" height="1000" fetchpriority="high" /></picture>
+          : <img src={site.portrait} alt="Portrait of ABM MAHI" width="800" height="1000" fetchpriority="high" />)
+        : <span class="monogram" role="img" aria-label="ABM MAHI">M</span>}
+    </div>
+    <svg class="orbit-svg orbit-front" viewBox="0 0 520 650" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+      <defs>
+        <path id="orbitFront" d="M 23,478 A 240,85 -8 0 0 497,412" fill="none"/>
+      </defs>
+      <use href="#orbitFront" class="orbit-ring front"/>
+      {calm ? (
+        <g transform="translate(497,412)">
+          <circle r="7" fill="#2dd4ee"/>
+          <circle r="13" fill="none" stroke="#2dd4ee" stroke-opacity=".45"/>
+        </g>
+      ) : (
+        <g>
+          <circle r="7" fill="#2dd4ee"/>
+          <circle r="13" fill="none" stroke="#2dd4ee" stroke-opacity=".45"/>
+          <animateMotion dur="2.4s" begin="0.2s" fill="freeze" keyPoints="0;1" keyTimes="0;1"
+            calcMode="spline" keySplines="0.22 0.8 0.3 1">
+            <mpath href="#orbitFront"/>
+          </animateMotion>
+        </g>
+      )}
+      <g transform="translate(497,383)" stroke="#2dd4ee" fill="rgba(5,9,20,.85)" stroke-width="2">
+        <path d="M0,-13 L11,-8 V2 C11,10 6,15 0,18 C-6,15 -11,10 -11,2 V-8 Z"/>
+        <path d="M-5,1 L-1.5,5 L6,-4" fill="none" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <div class="hero-name">ABM <span class="grad">MAHI</span></div>
   </div>
-  <svg class="orbit-svg" viewBox="0 0 520 560" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="orbitGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#2dd4ee"/><stop offset="1" stop-color="#a78bfa"/>
-      </linearGradient>
-      <path id="orbitPath" d="M 40,398 A 225,80 -10 1,0 480,360 A 225,80 -10 1,0 40,398" fill="none"/>
-    </defs>
-    <use href="#orbitPath" class="orbit-ring faint" transform="translate(0,14) scale(1,1.04)"/>
-    <use href="#orbitPath" class="orbit-ring"/>
-    {calm ? (
-      <g transform="translate(452,312)">
-        <circle r="7" fill="#2dd4ee"/>
-        <circle r="13" fill="none" stroke="#2dd4ee" stroke-opacity=".45"/>
-      </g>
-    ) : (
-      <g>
-        <circle r="7" fill="#2dd4ee"/>
-        <circle r="13" fill="none" stroke="#2dd4ee" stroke-opacity=".45"/>
-        <animateMotion dur="2.2s" begin="0s" fill="freeze" keyPoints="0;0.58" keyTimes="0;1"
-          calcMode="spline" keySplines="0.22 0.8 0.3 1">
-          <mpath href="#orbitPath"/>
-        </animateMotion>
-      </g>
-    )}
-    <!-- shield/check settle point -->
-    <g transform="translate(468,294)" stroke="#2dd4ee" fill="rgba(5,9,20,.85)" stroke-width="2">
-      <path d="M0,-13 L11,-8 V2 C11,10 6,15 0,18 C-6,15 -11,10 -11,2 V-8 Z"/>
-      <path d="M-5,1 L-1.5,5 L6,-4" fill="none" stroke-linecap="round"/>
-    </g>
-  </svg>
-  <div class="hero-name">ABM <span class="grad">MAHI</span></div>
-  <button class="role-btn" type="button" id="roleBtn" aria-live="polite">
-    <b id="roleText">Security Expert</b> · tap / hover
-  </button>
+  <p class="role-line" aria-live="polite"><b id="roleText">Security Expert</b></p>
 </div>
 <script>
   const roles = ['Security Expert', 'Writer', 'Visual Storyteller', 'Social Media Management'];
   let i = 0;
-  const btn = document.getElementById('roleBtn');
   const txt = document.getElementById('roleText');
-  const cycle = () => { i = (i + 1) % roles.length; if (txt) txt.textContent = roles[i]; };
-  btn?.addEventListener('click', cycle);
-  btn?.addEventListener('mouseenter', cycle);
-  // Entrance plays once per session; returning Home stays calm.
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (txt && !reducedMotion) {
+    setInterval(() => {
+      txt.classList.add('role-out');
+      setTimeout(() => {
+        i = (i + 1) % roles.length;
+        txt.textContent = roles[i];
+        txt.classList.remove('role-out');
+      }, 380);
+    }, 2600);
+  }
   let seen = false;
   try {
     seen = Boolean(sessionStorage.getItem('orbit-seen'));
     if (seen) document.querySelector('.orbit-wrap')?.classList.add('calm');
     else sessionStorage.setItem('orbit-seen', '1');
   } catch {}
-  // One quiet magical moment: as you scroll, the portrait drifts up a
-  // little and softens into blur while the name settles — still, not busy.
   const wrap = document.querySelector('.orbit-wrap');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (wrap && !reducedMotion) {
     let ticking = false;
     const onScroll = () => {
@@ -80,9 +87,7 @@ const { calm = false } = Astro.props;
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   }
-  // Reduced motion / returning visit: park the travelling node at its
-  // shield settle point instead of freezing it mid-orbit at the edge.
-  if (seen || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (seen || reducedMotion) {
     document.querySelectorAll('.orbit-svg').forEach((s) => {
       const svg = s as SVGSVGElement;
       try { svg.setCurrentTime?.(3); } catch {}

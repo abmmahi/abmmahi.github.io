@@ -6,7 +6,7 @@ const items = (await getCollection('achievements')).sort((a,b)=>a.data.order-b.d
 ---
 <Base title="Achievements" description="Achievements and certificates of ABM MAHI, each with its full story.">
   <PageHead eyebrow="Achievements" title="Earned, not claimed."
-    lead="Certificates and milestones — open any one to read how it was earned." />
+    lead="Nine certificates and milestones — open any one to read how it was earned." />
   <section><div class="grid g2">
     {items.map(a => (
       <article class="card reveal">
@@ -18,7 +18,7 @@ const items = (await getCollection('achievements')).sort((a,b)=>a.data.order-b.d
           : <div class="cert-empty">Certificate</div>}
         <h3>{a.data.title}</h3>
         <p class="meta">{a.data.issuer}{a.data.date && <> · {a.data.date}</>}</p>
-        <a href={`/achievements/${a.id}/`}>Read the full story →</a>
+        <a class="btn btn-glow" href={`/achievements/${a.id}/`}>Read the full story</a>
       </article>
     ))}
   </div></section>

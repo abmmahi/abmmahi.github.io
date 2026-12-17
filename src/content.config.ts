@@ -14,7 +14,7 @@ const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: z.object({
     title: z.string(), summary: z.string(), status: z.enum(['Live','Completed — not released','Upcoming','Vision']),
-    kind: z.string().default('Project'), image: z.string().optional(), link: z.string().optional(),
+    kind: z.string().default('Project'), image: z.string().optional(), link: z.string().optional(), embedUrl: z.string().optional(),
     order: z.number().default(99), sample: z.boolean().default(false),
   }),
 });
@@ -43,4 +43,8 @@ const music = defineCollection({
     note: z.string().default(''), order: z.number().default(99),
   }),
 });
-export const collections = { blog, projects, achievements, experience, skills, music };
+const services = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/services' }),
+  schema: z.object({ tag: z.string().default('Service'), title: z.string(), summary: z.string(), order: z.number().default(99) }),
+});
+export const collections = { blog, projects, achievements, experience, skills, music, services };

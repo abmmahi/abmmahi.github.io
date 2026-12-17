@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import site from '../data/site.json';
 import Motif from '../components/Motif.astro';
+import SocialIcons from '../components/SocialIcons.astro';
 interface Props { title: string; description?: string; image?: string; noindex?: boolean }
 const { title, description = site.description, image = '/images/og.png', noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -10,7 +11,7 @@ const path = Astro.url.pathname;
 const nav = [
   ['Home','/'],['About','/about/'],['Services','/services/'],['Projects','/projects/'],
   ['Experience','/experience/'],['Achievements','/achievements/'],['Blog','/blog/'],
-  ['Music','/music/'],['Contact','/contact/'],
+  ['Voice','/voice/'],['Contact','/contact/'],
 ];
 const personLd = {
   '@context':'https://schema.org','@type':'Person', name:'ABM MAHI',
@@ -56,7 +57,8 @@ const personLd = {
       <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
       <nav class="main" id="mainNav" aria-label="Main">
         {nav.map(([label, href]) => (
-          <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>
+          <a href={href} class={path === href || (href !== '/' && path.startsWith(href)) ? 'active' : undefined}
+             aria-current={path === href || (href !== '/' && path.startsWith(href)) ? 'page' : undefined}>{label}</a>
         ))}
       </nav>
     </div>
@@ -66,15 +68,10 @@ const personLd = {
   </main>
   <footer class="site">
     <div class="wrap foot">
-      <div>
-        <p class="foot-brand">ABM MAHI</p>
-        <p class="foot-meta">{site.location} · {site.availability}</p>
-      </div>
-      <nav class="foot-links" aria-label="Elsewhere">
-        <a href={`mailto:${site.email}`}>Email</a>
-        {site.socials.map(s => <a href={s.url} rel="noopener" target="_blank">{s.label}</a>)}
-      </nav>
-      <p class="foot-legal">© {new Date().getFullYear()} ABM MAHI · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
+      <p class="foot-brand">ABM MAHI</p>
+      <p class="foot-meta">{site.location} · {site.availability}</p>
+      <SocialIcons />
+      <p class="foot-legal">© {new Date().getFullYear()} ABM MAHI. All rights reserved. · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/recognition/">Recognition</a></p>
     </div>
   </footer>
   <script>

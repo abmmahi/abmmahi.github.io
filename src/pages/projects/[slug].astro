@@ -12,6 +12,7 @@ const { Content } = await render(p);
 <Base title={p.data.title} description={p.data.summary}>
   <PageHead eyebrow={`${p.data.kind} · ${p.data.status}`} title={p.data.title} lead={p.data.summary} />
   {p.data.image && <img src={p.data.image} alt={p.data.title} style="width:100%;border-radius:18px;border:1px solid var(--line)" />}
+  {p.data.embedUrl && <p><iframe class="embed embed-tall" src={p.data.embedUrl} title={`${p.data.title} preview`} loading="lazy"></iframe></p>}
   <div class="prose"><Content /></div>
   {p.data.link && <p><a class="btn primary" href={p.data.link} rel="noopener" target="_blank">Open project ↗</a></p>}
   <p><a href="/projects/">← All projects</a></p>

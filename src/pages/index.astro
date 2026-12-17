@@ -6,6 +6,7 @@ import { getCollection } from 'astro:content';
 const posts = (await getCollection('blog', ({data}) => !data.draft))
   .sort((a,b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0,4);
 const projects = (await getCollection('projects')).sort((a,b)=>a.data.order-b.data.order).slice(0,3);
+const services = (await getCollection('services')).sort((a,b)=>a.data.order-b.data.order).slice(0,3);
 const fmt = (d: Date) => d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 ---
 <Base title="Home">
@@ -17,65 +18,100 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB',{day:'numeric',month:'shor
       manager. I help creators, public figures and online businesses protect their accounts, recover access
       through <strong style="color:var(--text)">official channels only</strong>, and grow with honest content.</p>
       <p class="hero-actions">
-        <a class="btn primary" href="/contact/">Start a conversation</a>
-        <a class="btn" href="/services/">See services</a>
-        {site.cvUrl && <a class="cv-link" href={site.cvUrl}>Download CV ↓</a>}
+        <a class="btn primary glow-hover" href="/contact/">Start a conversation</a>
+        <a class="btn glow-hover" href="/services/">See services</a>
+        {site.cvUrl && <button class="cv-link" type="button" id="cvBtn">Download CV ↓</button>}
       </p>
     </div>
     <OrbitHero />
   </div>
 
   <div class="stats reveal">
-    {site.stats.map(s => <div class="stat"><b>{s.value}</b><span>{s.label}</span></div>)}
+    {site.stats.map(s => <div class="stat"><b data-count={s.value}>{s.value}</b><span>{s.label}</span></div>)}
   </div>
 
   <section class="reveal">
-    <div class="sec-head"><h2>What I do</h2><a href="/services/">All services →</a></div>
+    <div class="sec-head"><h2>What I do</h2><a class="btn btn-glow" href="/services/">All services</a></div>
     <div class="grid g3">
-      <article class="card"><span class="tag">Security</span><h3>Security &amp; Recovery</h3>
-        <p>Account hardening and recovery help for Facebook, Instagram and YouTube — official channels only, no shortcuts, no false promises.</p></article>
-      <article class="card"><span class="tag">Management</span><h3>Social Media Management</h3>
-        <p>Page management, planning and publishing that keeps your presence consistent. 6+ pages managed, 4 running now.</p></article>
-      <article class="card"><span class="tag">Writing &amp; Media</span><h3>Writing &amp; Visual Stories</h3>
-        <p>Content writing in Bangla and English, video editing and photography — stories people actually stop for.</p></article>
-    </div>
-  </section>
-
-  <section class="reveal">
-    <div class="sec-head"><h2>Selected work</h2><a href="/projects/">All projects →</a></div>
-    <div class="grid g3">
-      {projects.map(p => (
-        <article class="card">
-          <span class="tag">{p.data.status}</span>
-          <h3>{p.data.title}</h3><p>{p.data.summary}</p>
-          <a href={`/projects/${p.id}/`}>Read more →</a>
-        </article>
+      {services.map(s => (
+        <a class="card card-link" href={`/services/${s.id}/`}>
+          <span class="tag">{s.data.tag}</span>
+          <h3>{s.data.title}</h3><p>{s.data.summary}</p>
+          <span class="card-arrow" aria-hidden="true">→</span>
+        </a>
       ))}
     </div>
   </section>
 
   <section class="reveal">
-    <div class="sec-head"><h2>Latest writings</h2><a href="/blog/">All writings →</a></div>
+    <div class="sec-head"><h2>Selected work</h2><a class="btn btn-glow" href="/projects/">All projects</a></div>
+    <div class="grid g3">
+      {projects.map(p => (
+        <a class="card card-link" href={p.data.link || `/projects/${p.id}/`}
+           rel={p.data.link ? 'noopener' : undefined} target={p.data.link ? '_blank' : undefined}>
+          {p.data.embedUrl
+            ? <span class="embed-preview"><iframe src={p.data.embedUrl} title={`${p.data.title} preview`} loading="lazy" tabindex="-1" aria-hidden="true"></iframe></span>
+            : p.data.image && <img src={p.data.image} alt="" loading="lazy" class="card-img" />}
+          <span class="tag">{p.data.status}</span> <span class="tag">{p.data.kind}</span>
+          <h3>{p.data.title}</h3><p>{p.data.summary}</p>
+          <span class="card-arrow" aria-hidden="true">→</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="sec-head"><h2>Latest writings</h2><a class="btn btn-glow" href="/blog/">All writings</a></div>
     {posts.length ? (
       <div class="grid g2">
         {posts.map(p => (
-          <article class="card">
+          <a class="card card-link" href={`/blog/${p.id}/`}>
             <span class="tag">{p.data.category}</span>
-           
             <h3>{p.data.title}</h3>
             <p class="meta">{fmt(p.data.date)}</p>
             <p>{p.data.description}</p>
-            <a href={`/blog/${p.id}/`}>Read →</a>
-          </article>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </a>
         ))}
       </div>
-    ) : <p class="lead">The first post is coming soon.</p>}
+    ) : <p class="lead">Writings are on the way — new pieces in Bangla and English, published here first.</p>}
   </section>
 
   <section class="card cta reveal">
     <h2>Need a secure account or great content?</h2>
     <p class="lead">Every project is different, so there are no fixed prices here.
     Tell me what you need, and I will tell you honestly if and how I can help.</p>
-    <a class="btn primary" href="/contact/">Contact ABM MAHI</a>
+    <a class="btn primary glow-hover" href="/contact/">Contact ABM MAHI</a>
   </section>
+
+  {site.cvUrl && (
+    <dialog class="lightbox cv-dialog" id="cvDialog" aria-label="CV preview">
+      <div class="cv-head">
+        <strong>ABM MAHI — CV</strong>
+        <span>
+          <a class="btn primary" href={site.cvUrl} download>Download CV ↓</a>
+          <form method="dialog" style="display:inline"><button class="btn" type="submit">Close</button></form>
+        </span>
+      </div>
+      <iframe class="cv-frame" src={site.cvUrl} title="CV preview"></iframe>
+      <p class="meta">Preview not loading? <a href={site.cvUrl} target="_blank" rel="noopener">Open the PDF</a> or use the download button above.</p>
+    </dialog>
+  )}
+  <script>
+    const dlg = document.getElementById('cvDialog') as HTMLDialogElement | null;
+    document.getElementById('cvBtn')?.addEventListener('click', () => dlg?.showModal());
+    dlg?.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    // Stat count-up when they come into view (hover lift/glow is CSS).
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return; io.unobserve(e.target);
+      const el = e.target as HTMLElement;
+      const m = (el.dataset.count || '').match(/^(\d+)(.*)$/);
+      if (!m || reduced) return;
+      const to = parseInt(m[1], 10), suffix = m[2]; let n = 0;
+      const step = Math.max(1, Math.ceil(to / 24));
+      const t = setInterval(() => { n = Math.min(to, n + step); el.textContent = n + suffix; if (n >= to) clearInterval(t); }, 45);
+    }), { threshold: 0.4 });
+    document.querySelectorAll('[data-count]').forEach((el) => io.observe(el));
+  </script>
 </Base>

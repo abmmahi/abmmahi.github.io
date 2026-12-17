@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  const items = await getCollection('services');
+  return items.map(s => ({ params: { slug: s.id }, props: { s } }));
+}
+const { s } = Astro.props;
+const { Content } = await render(s);
+const others = (await getCollection('services')).filter(x => x.id !== s.id).sort((a,b)=>a.data.order-b.data.order);
+---
+<Base title={s.data.title} description={s.data.summary}>
+  <PageHead eyebrow={s.data.tag} title={s.data.title} lead={s.data.summary} />
+  <article class="prose reveal"><Content /></article>
+  <p style="margin-top:2rem"><a class="btn primary glow-hover" href="/contact/">Start a conversation</a></p>
+  <section class="reveal"><h2>Other services</h2>
+    <div class="grid g3">
+      {others.map(o => (
+        <a class="card card-link" href={`/services/${o.id}/`}>
+          <span class="tag">{o.data.tag}</span><h3>{o.data.title}</h3><p>{o.data.summary}</p>
+          <span class="card-arrow" aria-hidden="true">→</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <p><a href="/services/">← All services</a></p>
+</Base>

@@ -3,19 +3,34 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import { getCollection } from 'astro:content';
 const projects = (await getCollection('projects')).sort((a,b)=>a.data.order-b.data.order);
+const extensions = projects.filter(p => p.data.kind === 'Chrome extension');
+const apps = projects.filter(p => p.data.kind !== 'Chrome extension');
 ---
-<Base title="Projects" description="Projects by ABM MAHI — public Chrome extensions and personal apps, with honest statuses.">
+<Base title="Projects" description="Projects by ABM MAHI — three published Chrome extensions and personal apps, with honest statuses.">
   <PageHead eyebrow="Projects" title="Built, published, in use."
-    lead="Two Chrome extensions, public and in use — and the apps I am building next. Every status is exactly as it stands." />
-  <section><div class="grid g3">
-    {projects.map(p => (
-      <article class="card reveal">
-        {p.data.image && <img src={p.data.image} alt="" loading="lazy" style="width:100%;border-radius:12px;aspect-ratio:16/9;object-fit:cover" />}
-        <p><span class="tag">{p.data.status}</span> <span class="tag">{p.data.kind}</span>
-       </p>
+    lead="Three Chrome extensions, published and in use — and the apps I am building next. Every status is exactly as it stands." />
+  <section><h2>Chrome extensions</h2><div class="grid g3">
+    {extensions.map(p => (
+      <a class="card card-link reveal" href={p.data.link || `/projects/${p.id}/`}
+         rel={p.data.link ? 'noopener' : undefined} target={p.data.link ? '_blank' : undefined}>
+        {p.data.embedUrl
+          ? <span class="embed-preview"><iframe src={p.data.embedUrl} title={`${p.data.title} preview`} loading="lazy" tabindex="-1" aria-hidden="true"></iframe></span>
+          : p.data.image && <img src={p.data.image} alt="" loading="lazy" class="card-img" />}
+        <span class="tag">{p.data.status}</span> <span class="tag">{p.data.kind}</span>
         <h3>{p.data.title}</h3><p>{p.data.summary}</p>
-        <a href={`/projects/${p.id}/`}>Details →</a>
-      </article>
+        <span class="card-arrow" aria-hidden="true">→</span>
+      </a>
+    ))}
+  </div></section>
+  <section><h2>Apps</h2><div class="grid g3">
+    {apps.map(p => (
+      <a class="card card-link reveal" href={p.data.link || `/projects/${p.id}/`}
+         rel={p.data.link ? 'noopener' : undefined} target={p.data.link ? '_blank' : undefined}>
+        {p.data.image && <img src={p.data.image} alt="" loading="lazy" class="card-img" />}
+        <span class="tag">{p.data.status}</span> <span class="tag">{p.data.kind}</span>
+        <h3>{p.data.title}</h3><p>{p.data.summary}</p>
+        <span class="card-arrow" aria-hidden="true">→</span>
+      </a>
     ))}
   </div></section>
 </Base>
