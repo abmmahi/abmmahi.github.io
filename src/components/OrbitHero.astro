@@ -16,12 +16,12 @@ const { calm = false } = Astro.props;
       <linearGradient id="orbitGrad" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0" stop-color="#2dd4ee"/><stop offset="1" stop-color="#a78bfa"/>
       </linearGradient>
-      <path id="orbitPath" d="M 40,300 A 225,86 -12 1,0 480,262 A 225,86 -12 1,0 40,300" fill="none"/>
+      <path id="orbitPath" d="M 40,398 A 225,80 -10 1,0 480,360 A 225,80 -10 1,0 40,398" fill="none"/>
     </defs>
     <use href="#orbitPath" class="orbit-ring faint" transform="translate(0,14) scale(1,1.04)"/>
     <use href="#orbitPath" class="orbit-ring"/>
     {calm ? (
-      <g transform="translate(452,214)">
+      <g transform="translate(452,312)">
         <circle r="7" fill="#2dd4ee"/>
         <circle r="13" fill="none" stroke="#2dd4ee" stroke-opacity=".45"/>
       </g>
@@ -36,7 +36,7 @@ const { calm = false } = Astro.props;
       </g>
     )}
     <!-- shield/check settle point -->
-    <g transform="translate(468,196)" stroke="#2dd4ee" fill="rgba(5,9,20,.85)" stroke-width="2">
+    <g transform="translate(468,294)" stroke="#2dd4ee" fill="rgba(5,9,20,.85)" stroke-width="2">
       <path d="M0,-13 L11,-8 V2 C11,10 6,15 0,18 C-6,15 -11,10 -11,2 V-8 Z"/>
       <path d="M-5,1 L-1.5,5 L6,-4" fill="none" stroke-linecap="round"/>
     </g>

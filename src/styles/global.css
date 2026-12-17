@@ -186,3 +186,18 @@ footer.site a{color:var(--muted);padding:.35rem 0}
   .stats{grid-template-columns:1fr 1fr}
   .stat b{font-size:1.5rem}
 }
+/* ---- Desktop hero composition (2026-12-17) ---- */
+.hero{grid-template-columns:1.08fr .92fr;gap:3rem;padding:2.2rem 0 1.4rem}
+.hero h1{font-size:clamp(2.6rem,5.2vw,3.95rem);letter-spacing:-.01em;text-wrap:balance}
+.hero .lead{max-width:36rem}
+.hero-platforms{color:var(--muted);font-size:.92rem;letter-spacing:.04em;margin:1.1rem 0 0}
+.orbit-wrap{max-width:460px}
+.orbit-wrap::before{content:"";position:absolute;inset:6% -8% 12%;background:radial-gradient(50% 50% at 50% 45%,rgba(45,212,238,.16),rgba(167,139,250,.08) 55%,transparent 72%);filter:blur(6px);pointer-events:none}
+.hero-name{margin-top:-4.35rem;padding:0 1rem .9rem;text-shadow:0 2px 18px rgba(5,9,20,.85)}
+@media(max-width:640px){
+  .hero{padding:.6rem 0 .4rem}
+  .orbit-svg{transform:none}
+  .hero-name{margin-top:-3.55rem;padding-bottom:.7rem}
+  .hero-platforms{order:6;margin:.8rem 0 0;text-align:left}
+}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:1.8rem}}
